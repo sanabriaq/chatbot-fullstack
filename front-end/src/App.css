@@ -1,0 +1,42 @@
+.chat {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.mensagens {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 300px;
+  margin-bottom: 16px;
+}
+
+.mensagem {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 80%;
+  white-space: pre-wrap;
+}
+
+.mensagem.user {
+  align-self: flex-end;
+  background: #2563eb;
+  color: white;
+}
+
+.mensagem.assistant {
+  align-self: flex-start;
+  background: #e5e7eb;
+  color: #111;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+}
