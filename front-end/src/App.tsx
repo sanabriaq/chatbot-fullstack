@@ -1,20 +1,27 @@
 import { useState } from 'react'
 import './App.css'
+import ReactMarkdown from 'react-markdown'
 
 interface Mensagem {
   role: 'user' | 'assistant'
   content: string
 }
 
+const SUGESTOES: string[] = [
+  'Explique o que é uma API',
+  'Me ajude a estudar Python',
+  'Como funciona o React?',
+]
+
 function App() {
   const [mensagens, setMensagens] = useState<Mensagem[]>([])
   const [texto, setTexto] = useState<string>('')
   const [carregando, setCarregando] = useState<boolean>(false)
 
-  async function enviar(): Promise<void> {
-    if (!texto.trim() || carregando) return
+  async function enviar(conteudo: string): Promise<void> {
+    if (!conteudo.trim() || carregando) return
 
-    const novas: Mensagem[] = [...mensagens, { role: 'user', content: texto }]
+    const novas: Mensagem[] = [...mensagens, { role: 'user', content: conteudo }]
     setMensagens(novas)
     setTexto('')
     setCarregando(true)
@@ -36,16 +43,35 @@ function App() {
 
   return (
     <div className="chat">
-      <h1>Chatbot IA</h1>
+      <h1>ChatBot IA</h1>
+      <p className="subtitulo">Powered by Claude - FastAPI + React</p>
       <div className="mensagens">
+        {mensagens.length === 0 && (
+          <div className="boas-vindas">
+            <h2>Olá! Como posso ajudar?</h2>
+            <p>Escolha uma sugestão ou digite sua pergunta abaixo.</p>
+            <div className="sugestoes">
+              {SUGESTOES.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className="sugestao"
+                  onClick={() => enviar(s)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {mensagens.map((m, i) => (
           <div key={i} className={`mensagem ${m.role}`}>
-            {m.content}
+            <ReactMarkdown>{m.content}</ReactMarkdown>
           </div>
         ))}
         {carregando && <div className="mensagem assistant">Digitando...</div>}
       </div>
-      <form onSubmit={(e) => { e.preventDefault(); enviar() }}>
+      <form onSubmit={(e) => { e.preventDefault(); enviar(texto) }}>
         <input
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
