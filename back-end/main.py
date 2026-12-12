@@ -3,14 +3,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
 import anthropic
+import os
 
 load_dotenv()
 
 app = FastAPI()
 
+origens = os.getenv("ORIGENS_PERMITIDAS", "http://localhost:5173").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=origens,
     allow_methods=["*"],
     allow_headers=["*"],
 )
