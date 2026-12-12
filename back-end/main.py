@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 import anthropic
 import os
@@ -22,12 +22,12 @@ client = anthropic.Anthropic()
 
 
 class Mensagem(BaseModel):
-    role: str
-    content: str
+    role: str = Field(pattern="^(user|assistant)$")
+    content: str = Field(min_length=1, max_length=2000)
 
 
 class ChatRequest(BaseModel):
-    mensagens: list[Mensagem]
+    mensagens: list[Mensagem] = Field(min_length=1, max_length=20)
 
 
 @app.get("/")

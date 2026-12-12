@@ -29,11 +29,12 @@ function App() {
     setCarregando(true)
 
     try {
-      const res = await fetch(`${API_URL}/chat`, {
+        const res = await fetch(`${API_URL}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mensagens: novas })
       })
+      if (!res.ok) throw new Error('Erro na API')
       const dados: { resposta: string } = await res.json()
       setMensagens([...novas, { role: 'assistant', content: dados.resposta }])
     } catch {
