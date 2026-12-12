@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 interface Mensagem {
   role: 'user' | 'assistant'
@@ -29,7 +30,7 @@ function App() {
     setCarregando(true)
 
     try {
-        const res = await fetch(`${API_URL}/chat`, {
+      const res = await fetch(`${API_URL}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mensagens: novas })
@@ -69,7 +70,7 @@ function App() {
         )}
         {mensagens.map((m, i) => (
           <div key={i} className={`mensagem ${m.role}`}>
-            <ReactMarkdown>{m.content}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
           </div>
         ))}
         {carregando && <div className="mensagem assistant">Digitando...</div>}

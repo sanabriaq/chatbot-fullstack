@@ -165,3 +165,21 @@ button:disabled {
   background: #273449;
   border-color: #3b82f6;
 }
+
+.mensagem table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.mensagem th,
+.mensagem td {
+  border: 1px solid #334155;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.mensagem th {
+  background: #0f172a;
+}
