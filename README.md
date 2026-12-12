@@ -20,3 +20,11 @@ npm run dev
 ```
 
 Depois abra http://localhost:5173
+
+## Deploy
+
+- **Front-end:** Vercel (build automático a cada push no GitHub)
+- **Back-end:** Render, plano gratuito
+- **Configuração:** a chave da API e os endereços permitidos (CORS) ficam em variáveis de ambiente, fora do código
+
+O front-end lê o endereço da API pela variável `VITE_API_URL`, e o back-end lê as origens permitidas pela variável `ORIGENS_PERMITIDAS`.
